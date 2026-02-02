@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #ffe6f0;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding: 50px 10px;
+      color: #ff1493;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+    #message {
+      font-size: 1.4em;
+      margin: 20px 0;
+    }
+    button {
+      font-size: 1.2em;
+      padding: 10px 20px;
+      margin: 10px;
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .heart, .confetti {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+    }
+    .heart {
+      background-color: #ff1493;
+      transform: rotate(45deg);
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff1493;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+    .confetti {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Valentine 2026 💖</h1>
+  <h2>For: Juri🍠</h2>
+  <div id="message">Do you love me?</div>
+  <button id="yesBtn">Yes, I love you!</button>
+  <button id="noBtn">No</button>
+
+  <script>
+    const messages = {
+      extremeLove: "WOOOOW Ganon Mo Ako Kamahal?!🥰",
+      highLove: "Ganon kataad ah!",
+      lucky: "Ako na pinaka swerteng BF🥰🍠 Now come get your gift"
+    };
+
+    const messageDiv = document.getElementById("message");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const body = document.body;
+
+    // Dodging "No" button
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.position = "absolute";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      // Random love message first
+      const loveMessages = [messages.highLove, messages.extremeLove];
+      messageDiv.textContent = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+
+      // After 2 seconds, show lucky message + celebration
+      setTimeout(() => {
+        messageDiv.textContent = messages.lucky;
+        celebrate();
+      }, 2000);
+    });
+
+    function celebrate() {
+      // Hearts
+      for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        body.appendChild(heart);
+        animateElement(heart, 2000 + Math.random()*2000);
+      }
+
+      // Confetti
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.top = Math.random() * window.innerHeight + "px";
+        body.appendChild(confetti);
+        animateElement(confetti, 3000 + Math.random()*2000);
+      }
+    }
+
+    function animateElement(el, duration) {
+      const startX = parseFloat(el.style.left);
+      const startY = parseFloat(el.style.top);
+      const endX = Math.random() * window.innerWidth;
+      const endY = window.innerHeight + 20;
+      let startTime = null;
+
+      function animate(time) {
+        if (!startTime) startTime = time;
+        const progress = Math.min((time - startTime)/duration, 1);
+        el.style.left = startX + (endX - startX) * progress + "px";
+        el.style.top = startY + (endY - startY) * progress + "px";
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          el.remove();
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function randomColor() {
+      const colors = ["#ff1493","#ff69b4","#ffb6c1","#ffc0cb","#ff00ff"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+</body>
+</html>
